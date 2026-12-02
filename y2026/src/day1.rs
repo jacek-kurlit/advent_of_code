@@ -1,22 +1,17 @@
-use std::cmp::Ordering;
-
 use itertools::Itertools;
 
 #[allow(dead_code)]
 fn part_1(input: &str) -> u32 {
-    count(input, |a, b| b.cmp(a))
+    by_requency(input, std::cmp::Reverse)
 }
 
-fn count<F>(input: &str, mut ord: F) -> u32
-where
-    F: FnMut(&usize, &usize) -> Ordering,
-{
+fn by_requency<K: Ord>(input: &str, order: impl Fn(usize) -> K) -> u32 {
     input
         .lines()
         .map(|l| l.parse::<u32>().unwrap())
         .counts()
         .into_iter()
-        .sorted_by(|a, b| ord(&a.1, &b.1))
+        .sorted_by_key(|&(_, count)| order(count))
         .take(3)
         .map(|v| v.0)
         .product()
@@ -24,7 +19,7 @@ where
 
 #[allow(dead_code)]
 fn part_2(input: &str) -> u32 {
-    count(input, |a, b| a.cmp(b))
+    by_requency(input, |c| c)
 }
 
 #[cfg(test)]
