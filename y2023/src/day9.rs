@@ -57,6 +57,8 @@ fn parse_lines(input: &str) -> Vec<Vec<i32>> {
 
 #[cfg(test)]
 mod tests {
+    use common::inputs::load_input_for_day;
+
     use super::{part_1, part_2};
 
     #[test]
@@ -69,8 +71,8 @@ mod tests {
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day9.txt");
-        assert_eq!(part_1(input), 1725987467);
+        let input = load_input_for_day(9);
+        assert_eq!(part_1(&input), 1725987467);
     }
 
     #[test]
@@ -83,7 +85,7 @@ mod tests {
 
     #[test]
     fn solve_part_2_challenge() {
-        let input = include_str!("../input/day9.txt");
-        assert_eq!(part_2(input), 971);
+        let input = load_input_for_day(9);
+        assert_eq!(part_2(&input), 971);
     }
 }

@@ -125,6 +125,8 @@ struct ConditionRecord {
 mod tests {
     use std::collections::HashMap;
 
+    use common::inputs::load_input_for_day;
+
     use crate::day12::count_parts;
 
     use super::{part_1, part_2};
@@ -150,8 +152,8 @@ mod tests {
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day12.txt");
-        assert_eq!(part_1(input), 7344);
+        let input = load_input_for_day(12);
+        assert_eq!(part_1(&input), 7344);
     }
 
     #[test]
@@ -175,7 +177,7 @@ mod tests {
 
     #[test]
     fn solve_part_2_challenge() {
-        let input = include_str!("../input/day12.txt");
-        assert_eq!(part_2(input), 0);
+        let input = load_input_for_day(12);
+        assert_eq!(part_2(&input), 0);
     }
 }

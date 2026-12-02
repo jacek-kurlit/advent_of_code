@@ -216,6 +216,8 @@ impl Rating {
 }
 #[cfg(test)]
 mod tests {
+    use common::inputs::load_input_for_day;
+
     use super::{part_1, part_2};
 
     #[test]
@@ -242,8 +244,8 @@ hdj{m>838:A,pv}
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day19.txt");
-        assert_eq!(part_1(input), 495298);
+        let input = load_input_for_day(19);
+        assert_eq!(part_1(&input), 495298);
     }
 
     #[test]
@@ -270,7 +272,7 @@ hdj{m>838:A,pv}
 
     #[test]
     fn solve_part_2_challenge() {
-        let input = include_str!("../input/day19.txt");
-        assert_eq!(part_2(input), 0);
+        let input = load_input_for_day(19);
+        assert_eq!(part_2(&input), 0);
     }
 }

@@ -62,6 +62,8 @@ fn parse_card(line: &'_ str) -> Card<'_> {
 
 #[cfg(test)]
 mod tests {
+    use common::inputs::load_input_for_day;
+
     use crate::day4::{part_1, part_2};
 
     #[test]
@@ -85,8 +87,8 @@ Card 6: 31 18 13 56 72 | 74 77 10 23 35 67 36 11";
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day4.txt");
-        assert_eq!(part_1(input), 27845);
+        let input = load_input_for_day(4);
+        assert_eq!(part_1(&input), 27845);
     }
 
     #[test]
@@ -102,7 +104,7 @@ Card 6: 31 18 13 56 72 | 74 77 10 23 35 67 36 11";
 
     #[test]
     fn solve_part_2_challenge() {
-        let input = include_str!("../input/day4.txt");
-        assert_eq!(part_2(input), 9496801);
+        let input = load_input_for_day(4);
+        assert_eq!(part_2(&input), 9496801);
     }
 }

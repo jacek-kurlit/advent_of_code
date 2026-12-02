@@ -152,6 +152,8 @@ fn parse_mapping(header: &str, lines: &mut Lines) -> Vec<Mapping> {
 
 #[cfg(test)]
 mod tests {
+    use common::inputs::load_input_for_day;
+
     use super::{part_1, part_2};
 
     #[test]
@@ -194,8 +196,8 @@ humidity-to-location map:
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day5.txt");
-        assert_eq!(part_1(input), 173706076);
+        let input = load_input_for_day(5);
+        assert_eq!(part_1(&input), 173706076);
     }
 
     #[test]
@@ -239,7 +241,7 @@ humidity-to-location map:
     #[test]
     fn solve_part_2_challenge() {
         //NOTE: running this with release mode takes 1.5 sec
-        let input = include_str!("../input/day5.txt");
-        assert_eq!(part_2(input), 11611182);
+        let input = load_input_for_day(5);
+        assert_eq!(part_2(&input), 11611182);
     }
 }

@@ -62,8 +62,8 @@ mod tests {
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day1.txt");
-        assert_eq!(part_1(input), 54632);
+        let input = load_input_for_day(1);
+        assert_eq!(part_1(&input), 54632);
     }
 
     #[test]
@@ -78,6 +78,7 @@ zoneight234
         assert_eq!(part_2(input), 281)
     }
 
+    use common::inputs::load_input_for_day;
     use rstest::rstest;
 
     //NOTE: this is not working with neotest-rust yet https://github.com/rouge8/neotest-rust/pull/57
@@ -95,7 +96,7 @@ zoneight234
 
     #[test]
     fn solve_part_2_challenge() {
-        let input = include_str!("../input/day1.txt");
-        assert_eq!(part_2(input), 54019);
+        let input = load_input_for_day(1);
+        assert_eq!(part_2(&input), 54019);
     }
 }

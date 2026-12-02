@@ -76,6 +76,8 @@ struct ParsedNetwork {
 
 #[cfg(test)]
 mod tests {
+    use common::inputs::load_input_for_day;
+
     use super::{part_1, part_2};
 
     #[test]
@@ -101,8 +103,8 @@ ZZZ = (ZZZ, ZZZ)";
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day8.txt");
-        assert_eq!(part_1(input), 20777);
+        let input = load_input_for_day(8);
+        assert_eq!(part_1(&input), 20777);
     }
 
     #[test]
@@ -122,7 +124,7 @@ XXX = (XXX, XXX)";
 
     #[test]
     fn solve_part_2_challenge() {
-        let input = include_str!("../input/day8.txt");
-        assert_eq!(part_2(input), 13289612809129);
+        let input = load_input_for_day(8);
+        assert_eq!(part_2(&input), 13289612809129);
     }
 }

@@ -84,6 +84,8 @@ impl LinearTrajectory2 {
 
 #[cfg(test)]
 mod tests {
+    use common::inputs::load_input_for_day;
+
     use super::{part_1, part_2};
 
     #[test]
@@ -98,8 +100,8 @@ mod tests {
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day24.txt");
-        assert_eq!(part_1(input, 200000000000000.0, 400000000000000.0), 20847);
+        let input = load_input_for_day(24);
+        assert_eq!(part_1(&input, 200000000000000.0, 400000000000000.0), 20847);
     }
 
     #[test]
@@ -110,7 +112,7 @@ mod tests {
 
     #[test]
     fn solve_part_2_challenge() {
-        let input = include_str!("../input/day24.txt");
-        assert_eq!(part_2(input), 0);
+        let input = load_input_for_day(24);
+        assert_eq!(part_2(&input), 0);
     }
 }

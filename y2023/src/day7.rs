@@ -129,6 +129,8 @@ impl PartialOrd for Hand {
 
 #[cfg(test)]
 mod tests {
+    use common::inputs::load_input_for_day;
+
     use crate::day7::{parse_hand, HandType, JOKER_1};
 
     use super::{part_1, part_2};
@@ -145,8 +147,8 @@ QQQJA 483";
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day7.txt");
-        assert_eq!(part_1(input), 250254244);
+        let input = load_input_for_day(7);
+        assert_eq!(part_1(&input), 250254244);
     }
 
     #[test]
@@ -161,8 +163,8 @@ QQQJA 483";
 
     #[test]
     fn solve_part_2_challenge() {
-        let input = include_str!("../input/day7.txt");
-        assert_eq!(part_2(input), 250087440);
+        let input = load_input_for_day(7);
+        assert_eq!(part_2(&input), 250087440);
     }
 
     #[test]

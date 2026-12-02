@@ -25,7 +25,7 @@ pub fn task1(n: i32) -> u32 {
     center_pos.0.abs_diff(n_pos.0) + center_pos.1.abs_diff(n_pos.1)
 }
 
-pub fn task2(n: i32) -> u32 {
+pub fn task2(_: i32) -> u32 {
     0
 }
 

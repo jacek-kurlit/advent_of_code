@@ -82,6 +82,8 @@ fn distance(point: &Point, point2: &Point) -> usize {
 
 #[cfg(test)]
 mod tests {
+    use common::inputs::load_input_for_day;
+
     use super::{part_1, part_2};
 
     #[test]
@@ -101,8 +103,8 @@ mod tests {
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day11.txt");
-        assert_eq!(part_1(input), 9681886);
+        let input = load_input_for_day(11);
+        assert_eq!(part_1(&input), 9681886);
     }
 
     #[test]
@@ -123,7 +125,7 @@ mod tests {
 
     #[test]
     fn solve_part_2_challenge() {
-        let input = include_str!("../input/day11.txt");
-        assert_eq!(part_2(input, 1_000_000), 791134099634);
+        let input = load_input_for_day(11);
+        assert_eq!(part_2(&input, 1_000_000), 791134099634);
     }
 }

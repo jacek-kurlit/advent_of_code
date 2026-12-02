@@ -72,6 +72,8 @@ fn part_2(input: &str) -> u32 {
 
 #[cfg(test)]
 mod tests {
+    use common::inputs::load_input_for_day;
+
     use crate::day2::{part_1, part_2};
 
     #[test]
@@ -86,8 +88,8 @@ Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green";
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day2.txt");
-        assert_eq!(part_1(input), 2061);
+        let input = load_input_for_day(2);
+        assert_eq!(part_1(&input), 2061);
     }
 
     #[test]
@@ -102,7 +104,7 @@ Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green";
 
     #[test]
     fn solve_part_2_challenge() {
-        let input = include_str!("../input/day2.txt");
-        assert_eq!(part_2(input), 72596);
+        let input = load_input_for_day(2);
+        assert_eq!(part_2(&input), 72596);
     }
 }

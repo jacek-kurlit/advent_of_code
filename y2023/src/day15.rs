@@ -132,6 +132,8 @@ impl Box {
 
 #[cfg(test)]
 mod tests {
+    use common::inputs::load_input_for_day;
+
     use super::{part_1, part_2};
 
     #[test]
@@ -149,8 +151,8 @@ mod tests {
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day15.txt");
-        assert_eq!(part_1(input), 514025);
+        let input = load_input_for_day(15);
+        assert_eq!(part_1(&input), 514025);
     }
 
     #[test]
@@ -161,7 +163,7 @@ mod tests {
 
     #[test]
     fn solve_part_2_challenge() {
-        let input = include_str!("../input/day15.txt");
-        assert_eq!(part_2(input), 244461);
+        let input = load_input_for_day(15);
+        assert_eq!(part_2(&input), 244461);
     }
 }

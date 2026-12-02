@@ -53,6 +53,8 @@ struct ParsedRace {
 
 #[cfg(test)]
 mod tests {
+    use common::inputs::load_input_for_day;
+
     use crate::day6::{part_1, part_2};
 
     #[test]
@@ -64,8 +66,8 @@ Distance:  9  40  200";
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day6.txt");
-        assert_eq!(part_1(input), 1195150);
+        let input = load_input_for_day(6);
+        assert_eq!(part_1(&input), 1195150);
     }
 
     #[test]
@@ -77,7 +79,7 @@ Distance:  9  40  200";
 
     #[test]
     fn solve_part_2_challenge() {
-        let input = include_str!("../input/day6.txt");
-        assert_eq!(part_2(input), 42550411);
+        let input = load_input_for_day(6);
+        assert_eq!(part_2(&input), 42550411);
     }
 }

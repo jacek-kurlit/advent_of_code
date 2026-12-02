@@ -102,6 +102,8 @@ fn predict_result(cycle: usize, cycle_begining: usize, cache: &[(u64, usize)]) -
 
 #[cfg(test)]
 mod tests {
+    use common::inputs::load_input_for_day;
+
     use super::{part_1, part_2};
 
     #[test]
@@ -121,8 +123,8 @@ O.#..O.#.#
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day14.txt");
-        assert_eq!(part_1(input), 111339);
+        let input = load_input_for_day(14);
+        assert_eq!(part_1(&input), 111339);
     }
 
     #[test]
@@ -142,7 +144,7 @@ O.#..O.#.#
 
     #[test]
     fn solve_part_2_challenge() {
-        let input = include_str!("../input/day14.txt");
-        assert_eq!(part_2(input), 93736);
+        let input = load_input_for_day(14);
+        assert_eq!(part_2(&input), 93736);
     }
 }

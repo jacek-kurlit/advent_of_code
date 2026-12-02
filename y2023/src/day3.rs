@@ -135,6 +135,8 @@ struct Number {
 
 #[cfg(test)]
 mod tests {
+    use common::inputs::load_input_for_day;
+
     use super::{part_1, part_2};
 
     #[test]
@@ -154,8 +156,8 @@ mod tests {
 
     #[test]
     fn solve_part_1_challenge() {
-        let input = include_str!("../input/day3.txt");
-        assert_eq!(part_1(input), 537832);
+        let input = load_input_for_day(3);
+        assert_eq!(part_1(&input), 537832);
     }
 
     #[test]
@@ -175,7 +177,7 @@ mod tests {
 
     #[test]
     fn solve_part_2_challenge() {
-        let input = include_str!("../input/day3.txt");
-        assert_eq!(part_2(input), 81939900);
+        let input = load_input_for_day(3);
+        assert_eq!(part_2(&input), 81939900);
     }
 }
