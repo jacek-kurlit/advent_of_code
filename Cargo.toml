@@ -10,8 +10,9 @@ members = [
 resolver = "2"
 
 [workspace.dependencies]
-itertools = "0.14"
-rstest = "0.26"
+itertools = "0.15"
+rstest = "0.29"
+map-macro = "0.3.0"
 
 [workspace.dependencies.common]
 path = "../common"
