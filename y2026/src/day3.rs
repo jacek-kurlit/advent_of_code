@@ -10,11 +10,15 @@ fn part_1(input: &str) -> usize {
     let rows = chars.len();
     let cols = chars[0].len();
     let mut count = 0;
-    for x0 in 0..(rows - 1) {
-        for y0 in 0..(cols - 1) {
-            for col in 1..cols {
-                //we must not change y0 here
-                if has_square(x0, y0, col, &chars) {
+    for x0 in 0..rows {
+        for y0 in 0..cols {
+            if chars[x0][y0] != '#' {
+                continue;
+            }
+            // (3) largest square that still fits inside the grid from (x0, y0)
+            let max_size = (rows - 1 - x0).min(cols - 1 - y0);
+            for size in 1..=max_size {
+                if has_square(x0, y0, size, &chars) {
                     count += 1;
                 }
             }
@@ -23,17 +27,8 @@ fn part_1(input: &str) -> usize {
     count
 }
 
-fn has_square(x0: usize, y0: usize, col: usize, chars: &[Vec<char>]) -> bool {
-    let rows = chars.len();
-    let cols = chars[0].len();
-    if x0 + col >= rows || y0 + col >= cols {
-        return false;
-    }
-    // (x0,y0), (x0, y0+1), (x0+1, y0), (x0+1, y0+1)
-    chars[x0][y0] == '#'
-        && chars[x0][y0 + col] == '#'
-        && chars[x0 + col][y0] == '#'
-        && chars[x0 + col][y0 + col] == '#'
+fn has_square(x0: usize, y0: usize, size: usize, chars: &[Vec<char>]) -> bool {
+    chars[x0][y0 + size] == '#' && chars[x0 + size][y0] == '#' && chars[x0 + size][y0 + size] == '#'
 }
 
 #[allow(dead_code)]
